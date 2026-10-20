@@ -1,0 +1,45 @@
+# ===== 大文件 / 模型产物（一律不入库）=====
+*.safetensors
+*.rknn
+*.weight
+*.onnx
+*.gguf
+*.bin
+*.pt
+*.pth
+*.pkl
+*.npy
+*.npz
+*.whl
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.so
+*.a
+
+# ===== 大目录 / 本地环境 =====
+/models/
+/拷贝/
+/backup/
+/backups/
+/logs/
+/artifacts/
+/vendor/
+/.venv-rknn3/
+
+# ===== 私密 / 敏感 =====
+/data/calibration/private/
+*.key
+*.pem
+.env
+*.env
+*secret*
+*password*
+*credential*
+
+# ===== 编辑器 / Python 缓存 =====
+__pycache__/
+*.pyc
+.DS_Store
