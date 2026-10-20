@@ -1,0 +1,390 @@
+I version: rknn3-toolkit 1.1.0(cdbad21c1@2026-08-22T07:33:23)
+W config: Please make sure the model can be dynamic when enable 'config.dynamic_input'!
+I The 'dynamic_input' function has been enabled, the MaxShape is dynamic_input[1] = [[1, 128, 4096], [1, 128], [1, 128], [1]]!
+          The following functions are subject to the MaxShape:
+            1. The quantified dataset needs to be configured according to MaxShape
+            2. The eval_perf or eval_memory return the results of MaxShape
+I Auto refill kvcache params for kvcache_dtype = 'Int4_to_F16'
+I Auto refill kvcache param: kvcache_store_method = GroupQuant
+I Auto refill kvcache param: kvcache_group_size = 16
+I Auto refill kvcache param: kvcache_residual_depth = 64
+W load_llm: Since 'dynamic_input' has been set in config(), the 'seq_lens' parameter in load_llm() will be ignored!
+W load_llm: The gather_param '{'output_name': None, 'idx_name': 'num_logits_to_keep', 'axis': None}' miss key in ['output_name', 'axis', 'idx_name'], skip insert gather!
+I For 'rope_cos_cache':'1,a,b->1,b,1,a'
+  Input:'rope_cos_cache' was reset as shape-[1, 64, 1, 'a'].(Origin shape is [1, 'seq', 64])
+  Insert ops to transform [1, 64, 1, 'a'] to [1, 'seq', 64]:
+  - Insert reshape op. [1, 64, 1, 'a'] reshape to [64, 'a'].
+  - Insert transpose op. [64, 'a'] transpose(1, 0) to ['a', 64].
+  - Insert reshape op. ['a', 64] reshape to [1, 'a', 64].
+I For 'rope_sin_cache':'1,a,b->1,b,1,a'
+  Input:'rope_sin_cache' was reset as shape-[1, 64, 1, 'a'].(Origin shape is [1, 'seq', 64])
+  Insert ops to transform [1, 64, 1, 'a'] to [1, 'seq', 64]:
+  - Insert reshape op. [1, 64, 1, 'a'] reshape to [64, 'a'].
+  - Insert transpose op. [64, 'a'] transpose(1, 0) to ['a', 64].
+  - Insert reshape op. ['a', 64] reshape to [1, 'a', 64].
+I Update dynamic_input for llm model, src is
+input_embeds  : [[1, 1, 4096], [1, 128, 4096]]
+position_ids  : [[1, 1], [1, 128]]
+attention_mask: [[1, 1], [1, 128]]
+Linear_Tc     : [[1], [1]],
+the newer is
+input_embeds  : [[1, 1, 4096], [1, 128, 4096]]
+position_ids  : [[1, 1], [1, 128]]
+attention_mask: [[1, 1], [1, 128]]
+Linear_Tc     : [[1], [1]]
+rope_cos_cache: [[1, 64, 1, 1], [1, 64, 1, 128]]
+rope_sin_cache: [[1, 64, 1, 1], [1, 64, 1, 128]]
+Th            : [[1], [1]]
+Tc            : [[1], [1]]
+Ts            : [[1], [1]]
+Tsr           : [[1], [1]]
+--> Exporting segment 1/2 (last=False): /home/hyl/qwen3.5-9b/work/seg0/Qwen3.5-9B-llm_seg0.onnx
+onnx model dynamic input shapes: [[[1, 1, 4096], [1, 1], [1, 1], [1]], [[1, 128, 4096], [1, 128], [1, 128], [1]]]
+--> config model
+done
+--> Loading model
+W load_llm: The config.mean_values is None, zeros will be set for input 0!
+W load_llm: The config.std_values is None, ones will be set for input 0!
+W load_llm: The config.mean_values is None, zeros will be set for input 2!
+W load_llm: The config.std_values is None, ones will be set for input 2!
+W load_llm: The config.mean_values is None, zeros will be set for input 4!
+W load_llm: The config.std_values is None, ones will be set for input 4!
+W load_llm: The config.mean_values is None, zeros will be set for input 5!
+W load_llm: The config.std_values is None, ones will be set for input 5!
+done
+I search_dist_plan: 22/695
+I search_dist_plan: 44/695
+I search_dist_plan: 66/695
+I search_dist_plan: 88/695
+I search_dist_plan: 115/695
+I search_dist_plan: 142/695
+I search_dist_plan: 169/695
+I search_dist_plan: 196/695
+I search_dist_plan: 223/695
+I search_dist_plan: 250/695
+I search_dist_plan: 277/695
+I search_dist_plan: 304/695
+I search_dist_plan: 331/695
+I search_dist_plan: 358/695
+I search_dist_plan: 385/695
+I search_dist_plan: 412/695
+I search_dist_plan: 439/695
+I search_dist_plan: 466/695
+I search_dist_plan: 493/695
+I search_dist_plan: 498/695
+I search_dist_plan: 499/695
+I search_dist_plan: 504/695
+I search_dist_plan: 505/695
+I search_dist_plan: 510/695
+I search_dist_plan: 511/695
+I search_dist_plan: 516/695
+I search_dist_plan: 517/695
+I search_dist_plan: 522/695
+I search_dist_plan: 523/695
+I search_dist_plan: 528/695
+I search_dist_plan: 529/695
+I search_dist_plan: 534/695
+I search_dist_plan: 535/695
+I search_dist_plan: 540/695
+I search_dist_plan: 541/695
+I search_dist_plan: 546/695
+I search_dist_plan: 547/695
+I search_dist_plan: 552/695
+I search_dist_plan: 553/695
+I search_dist_plan: 558/695
+I search_dist_plan: 559/695
+I search_dist_plan: 564/695
+I search_dist_plan: 565/695
+I search_dist_plan: 570/695
+I search_dist_plan: 571/695
+I search_dist_plan: 576/695
+I search_dist_plan: 577/695
+I search_dist_plan: 582/695
+I search_dist_plan: 583/695
+I search_dist_plan: 588/695
+I search_dist_plan: 589/695
+I search_dist_plan: 594/695
+I search_dist_plan: 595/695
+I search_dist_plan: 600/695
+I search_dist_plan: 601/695
+I search_dist_plan: 606/695
+I search_dist_plan: 607/695
+I search_dist_plan: 609/695
+I search_dist_plan: 611/695
+I search_dist_plan: 613/695
+I search_dist_plan: 615/695
+I search_dist_plan: 617/695
+I search_dist_plan: 619/695
+I search_dist_plan: 621/695
+I search_dist_plan: 623/695
+I search_dist_plan: 625/695
+I search_dist_plan: 627/695
+I search_dist_plan: 629/695
+I search_dist_plan: 631/695
+I search_dist_plan: 633/695
+I search_dist_plan: 635/695
+I search_dist_plan: 637/695
+I search_dist_plan: 639/695
+I search_dist_plan: 641/695
+I search_dist_plan: 643/695
+I search_dist_plan: 645/695
+I search_dist_plan: 647/695
+I search_dist_plan: 649/695
+I search_dist_plan: 651/695
+I search_dist_plan: 653/695
+I search_dist_plan: 655/695
+I search_dist_plan: 657/695
+I search_dist_plan: 659/695
+I search_dist_plan: 661/695
+I search_dist_plan: 663/695
+I search_dist_plan: 665/695
+I search_dist_plan: 667/695
+I search_dist_plan: 669/695
+I search_dist_plan: 671/695
+I search_dist_plan: 673/695
+I search_dist_plan: 675/695
+I search_dist_plan: 677/695
+I search_dist_plan: 679/695
+I search_dist_plan: 681/695
+I search_dist_plan: 684/695
+I search_dist_plan: 695/695
+I search_dist_plan: 23/695
+I search_dist_plan: 46/695
+I search_dist_plan: 69/695
+I search_dist_plan: 92/695
+I search_dist_plan: 120/695
+I search_dist_plan: 148/695
+I search_dist_plan: 176/695
+I search_dist_plan: 204/695
+I search_dist_plan: 232/695
+I search_dist_plan: 260/695
+I search_dist_plan: 288/695
+I search_dist_plan: 316/695
+I search_dist_plan: 344/695
+I search_dist_plan: 372/695
+I search_dist_plan: 400/695
+I search_dist_plan: 428/695
+I search_dist_plan: 456/695
+I search_dist_plan: 484/695
+I search_dist_plan: 512/695
+I search_dist_plan: 517/695
+I search_dist_plan: 522/695
+I search_dist_plan: 527/695
+I search_dist_plan: 532/695
+I search_dist_plan: 537/695
+I search_dist_plan: 542/695
+I search_dist_plan: 547/695
+I search_dist_plan: 552/695
+I search_dist_plan: 557/695
+I search_dist_plan: 562/695
+I search_dist_plan: 567/695
+I search_dist_plan: 572/695
+I search_dist_plan: 577/695
+I search_dist_plan: 582/695
+I search_dist_plan: 587/695
+I search_dist_plan: 592/695
+I search_dist_plan: 597/695
+I search_dist_plan: 602/695
+I search_dist_plan: 607/695
+I search_dist_plan: 695/695
+I distribute tensors
+I generate mpi nodes
+I build new graph
+I distribute tensors
+I generate mpi nodes
+I build new graph
+I rknn building ...
+I Converting ONNX IR to MPI representation...
+I Split shape 0 done
+I Converting ONNX IR to MPI representation...
+I Split shape 1 done
+I Update kvcache config
+I Kvcache config update 1/2
+I Kvcache config update 2/2
+Export RKNN model successfully
+I rknn building done.
+I Export external llm safetensors to /home/hyl/qwen3.5-9b/work/Qwen3.5-9B-llm_seg0.safetensors
+I version: rknn3-toolkit 1.1.0(cdbad21c1@2026-08-22T07:33:23)
+W config: Please make sure the model can be dynamic when enable 'config.dynamic_input'!
+I The 'dynamic_input' function has been enabled, the MaxShape is dynamic_input[1] = [[1, 128, 4096], [1, 128], [1, 128], [1], [1]]!
+          The following functions are subject to the MaxShape:
+            1. The quantified dataset needs to be configured according to MaxShape
+            2. The eval_perf or eval_memory return the results of MaxShape
+I Auto refill kvcache params for kvcache_dtype = 'Int4_to_F16'
+I Auto refill kvcache param: kvcache_store_method = GroupQuant
+I Auto refill kvcache param: kvcache_group_size = 16
+I Auto refill kvcache param: kvcache_residual_depth = 64
+W load_llm: Since 'dynamic_input' has been set in config(), the 'seq_lens' parameter in load_llm() will be ignored!
+W load_llm: The gather_param '{'output_name': None, 'idx_name': 'num_logits_to_keep', 'axis': None}' miss key in ['output_name', 'axis', 'idx_name'], skip insert gather!
+I For 'rope_cos_cache':'1,a,b->1,b,1,a'
+  Input:'rope_cos_cache' was reset as shape-[1, 64, 1, 'a'].(Origin shape is [1, 'seq', 64])
+  Insert ops to transform [1, 64, 1, 'a'] to [1, 'seq', 64]:
+  - Insert reshape op. [1, 64, 1, 'a'] reshape to [64, 'a'].
+  - Insert transpose op. [64, 'a'] transpose(1, 0) to ['a', 64].
+  - Insert reshape op. ['a', 64] reshape to [1, 'a', 64].
+I For 'rope_sin_cache':'1,a,b->1,b,1,a'
+  Input:'rope_sin_cache' was reset as shape-[1, 64, 1, 'a'].(Origin shape is [1, 'seq', 64])
+  Insert ops to transform [1, 64, 1, 'a'] to [1, 'seq', 64]:
+  - Insert reshape op. [1, 64, 1, 'a'] reshape to [64, 'a'].
+  - Insert transpose op. [64, 'a'] transpose(1, 0) to ['a', 64].
+  - Insert reshape op. ['a', 64] reshape to [1, 'a', 64].
+I Update dynamic_input for llm model, src is
+input_embeds      : [[1, 1, 4096], [1, 128, 4096]]
+position_ids      : [[1, 1], [1, 128]]
+attention_mask    : [[1, 1], [1, 128]]
+Linear_Tc         : [[1], [1]]
+num_logits_to_keep: [[1], [1]],
+the newer is
+input_embeds      : [[1, 1, 4096], [1, 128, 4096]]
+position_ids      : [[1, 1], [1, 128]]
+attention_mask    : [[1, 1], [1, 128]]
+Linear_Tc         : [[1], [1]]
+num_logits_to_keep: [[1], [1]]
+rope_cos_cache    : [[1, 64, 1, 1], [1, 64, 1, 128]]
+rope_sin_cache    : [[1, 64, 1, 1], [1, 64, 1, 128]]
+Th                : [[1], [1]]
+Tc                : [[1], [1]]
+Ts                : [[1], [1]]
+Tsr               : [[1], [1]]
+Visualization report generated successfully!
+Please open the following link in your browser:
+  file:///home/hyl/qwen3.5-9b/tmp/model_report.html
+done
+--> Export rknn model
+done
+--> Renamed tmp -> tmp_seg0
+--> Exporting segment 2/2 (last=True): /home/hyl/qwen3.5-9b/work/seg1/Qwen3.5-9B-llm_seg1.onnx
+onnx model dynamic input shapes: [[[1, 1, 4096], [1, 1], [1, 1], [1], [1]], [[1, 128, 4096], [1, 128], [1, 128], [1], [1]]]
+--> config model
+done
+--> Loading model
+W load_llm: The config.mean_values is None, zeros will be set for input 0!
+W load_llm: The config.std_values is None, ones will be set for input 0!
+W load_llm: The config.mean_values is None, zeros will be set for input 2!
+W load_llm: The config.std_values is None, ones will be set for input 2!
+W load_llm: The config.mean_values is None, zeros will be set for input 5!
+W load_llm: The config.std_values is None, ones will be set for input 5!
+W load_llm: The config.mean_values is None, zeros will be set for input 6!
+W load_llm: The config.std_values is None, ones will be set for input 6!
+I Set llm head node '/lm_head/MatMul' op_quantized_dtype to w6a16 according to {'name': 'auto', 'device': 'RK1820', 'quantized_dtype': 'w6a16', 'quantized_method': 'group32'}
+done
+I search_dist_plan: 22/475
+I search_dist_plan: 44/475
+I search_dist_plan: 66/475
+I search_dist_plan: 88/475
+I search_dist_plan: 115/475
+I search_dist_plan: 142/475
+I search_dist_plan: 169/475
+I search_dist_plan: 196/475
+I search_dist_plan: 223/475
+I search_dist_plan: 250/475
+I search_dist_plan: 277/475
+I search_dist_plan: 304/475
+I search_dist_plan: 331/475
+I search_dist_plan: 333/475
+I search_dist_plan: 338/475
+I search_dist_plan: 339/475
+I search_dist_plan: 344/475
+I search_dist_plan: 345/475
+I search_dist_plan: 350/475
+I search_dist_plan: 351/475
+I search_dist_plan: 356/475
+I search_dist_plan: 357/475
+I search_dist_plan: 362/475
+I search_dist_plan: 363/475
+I search_dist_plan: 368/475
+I search_dist_plan: 369/475
+I search_dist_plan: 374/475
+I search_dist_plan: 375/475
+I search_dist_plan: 380/475
+I search_dist_plan: 381/475
+I search_dist_plan: 386/475
+I search_dist_plan: 387/475
+I search_dist_plan: 392/475
+I search_dist_plan: 393/475
+I search_dist_plan: 398/475
+I search_dist_plan: 399/475
+I search_dist_plan: 404/475
+I search_dist_plan: 405/475
+I search_dist_plan: 410/475
+I search_dist_plan: 411/475
+I search_dist_plan: 413/475
+I search_dist_plan: 415/475
+I search_dist_plan: 417/475
+I search_dist_plan: 419/475
+I search_dist_plan: 421/475
+I search_dist_plan: 423/475
+I search_dist_plan: 425/475
+I search_dist_plan: 427/475
+I search_dist_plan: 429/475
+I search_dist_plan: 431/475
+I search_dist_plan: 433/475
+I search_dist_plan: 435/475
+I search_dist_plan: 437/475
+I search_dist_plan: 439/475
+I search_dist_plan: 441/475
+I search_dist_plan: 443/475
+I search_dist_plan: 445/475
+I search_dist_plan: 447/475
+I search_dist_plan: 449/475
+I search_dist_plan: 451/475
+I search_dist_plan: 453/475
+I search_dist_plan: 455/475
+I search_dist_plan: 457/475
+I search_dist_plan: 459/475
+I search_dist_plan: 461/475
+I search_dist_plan: 463/475
+I search_dist_plan: 466/475
+I search_dist_plan: 475/475
+I search_dist_plan: 23/475
+I search_dist_plan: 46/475
+I search_dist_plan: 69/475
+I search_dist_plan: 92/475
+I search_dist_plan: 120/475
+I search_dist_plan: 148/475
+I search_dist_plan: 176/475
+I search_dist_plan: 204/475
+I search_dist_plan: 232/475
+I search_dist_plan: 260/475
+I search_dist_plan: 288/475
+I search_dist_plan: 316/475
+I search_dist_plan: 344/475
+I search_dist_plan: 346/475
+I search_dist_plan: 351/475
+I search_dist_plan: 356/475
+I search_dist_plan: 361/475
+I search_dist_plan: 366/475
+I search_dist_plan: 371/475
+I search_dist_plan: 376/475
+I search_dist_plan: 381/475
+I search_dist_plan: 386/475
+I search_dist_plan: 391/475
+I search_dist_plan: 396/475
+I search_dist_plan: 401/475
+I search_dist_plan: 406/475
+I search_dist_plan: 411/475
+I search_dist_plan: 475/475
+I distribute tensors
+I generate mpi nodes
+I build new graph
+I distribute tensors
+I generate mpi nodes
+I build new graph
+I rknn building ...
+I Converting ONNX IR to MPI representation...
+I Split shape 0 done
+I Converting ONNX IR to MPI representation...
+I Split shape 1 done
+I Update kvcache config
+I Kvcache config update 1/2
+I Kvcache config update 2/2
+Export RKNN model successfully
+I rknn building done.
+I Export external llm safetensors to /home/hyl/qwen3.5-9b/work/Qwen3.5-9B-llm_seg1.safetensors
+Visualization report generated successfully!
+Please open the following link in your browser:
+  file:///home/hyl/qwen3.5-9b/tmp/model_report.html
+done
+--> Export rknn model
+done
+--> Renamed tmp -> tmp_seg1

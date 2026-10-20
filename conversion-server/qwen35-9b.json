@@ -1,0 +1,258 @@
+[
+  {
+    "input": "请用三句话解释什么是边缘计算，并指出它与云计算的一个主要区别。",
+    "target": "边缘计算是在靠近数据源的位置进行计算和分析。它可以降低延迟并减少数据外传。与云计算相比，边缘计算更强调本地实时处理。"
+  },
+  {
+    "input": "将“先验证、再变更、可回滚”改写成一条简洁的运维原则。",
+    "target": "所有变更都应在验证前提下实施，并确保随时可回滚。"
+  },
+  {
+    "input": "解释量化对大语言模型推理的作用，回答不超过120字。",
+    "target": "量化用更低位宽表示模型权重或缓存，可显著降低内存占用和带宽需求并提升边缘端推理效率，但可能带来一定精度损失，需要通过校准和测试评估。"
+  },
+  {
+    "input": "列出部署本地大模型前最重要的五项检查。",
+    "target": "1. 硬件与运行时兼容性；2. 模型格式和量化配置；3. 内存与存储余量；4. 功能、质量和性能测试；5. 备份与回滚方案。"
+  },
+  {
+    "input": "什么是首 token 延迟？为什么交互式应用关注它？",
+    "target": "首 token 延迟是从提交请求到收到第一个输出 token 的时间。它直接影响用户对系统响应速度的感受，因此交互式应用通常把它作为关键指标。"
+  },
+  {
+    "input": "请区分模型参数量、权重文件大小和推理内存占用。",
+    "target": "参数量是模型中可学习参数的数量；权重文件大小取决于参数量和存储位宽；推理内存还包含权重、KV Cache、激活、运行时缓冲区等，因此通常大于单纯的权重大小。"
+  },
+  {
+    "input": "为什么模型原生支持262K上下文，不代表边缘设备也能运行262K？",
+    "target": "原生上限描述模型结构能力，实际部署还受设备内存、KV Cache、运行时实现和转换配置限制。边缘设备通常需要把上下文限制在更小范围以保证稳定运行。"
+  },
+  {
+    "input": "用通俗语言解释SHA-256校验的用途。",
+    "target": "SHA-256像文件的数字指纹。传输前后指纹一致，说明文件大概率没有被损坏或替换。"
+  },
+  {
+    "input": "说明为什么不应把模型权重提交到普通Git仓库。",
+    "target": "模型权重体积很大，会导致仓库膨胀、克隆缓慢和存储成本上升，还可能受到许可证和访问控制限制。应使用模型仓库、对象存储或受控制品库管理。"
+  },
+  {
+    "input": "给出一个适合单并发边缘推理服务的排队策略。",
+    "target": "同一时间只执行一个请求，后续请求进入有长度上限的FIFO队列；队列满时返回429，并为排队和执行分别设置超时。"
+  },
+  {
+    "input": "如何判断一次软件升级是否成功？",
+    "target": "应同时验证版本、服务状态、硬件识别、基础功能、日志错误、资源释放和回滚可用性，而不能只看安装命令返回零。"
+  },
+  {
+    "input": "写一条不超过30字的提示，提醒操作人员先备份再升级。",
+    "target": "升级前请完成备份并验证回滚路径。"
+  },
+  {
+    "input": "开发板上两个PCIe加速器只识别到一个，请给出按风险从低到高的排查顺序。",
+    "target": "先检查lspci与服务日志，再重启运行时服务，随后检查供电和连接，最后在具备恢复条件时按官方流程重启或维护硬件；不要先刷写未知固件。"
+  },
+  {
+    "input": "rknn3.service 显示 active，但模型加载失败。下一步应检查什么？",
+    "target": "检查runtime与模型转换版本是否匹配、两个设备是否均在线、模型文件哈希、segment文件是否齐全、RoPE文件是否传入，以及journal和内核日志中的具体错误。"
+  },
+  {
+    "input": "只读系统分区使用率88%，但overlay根目录仍有210GiB可用。部署模型应放在哪里？为什么？",
+    "target": "应放在/data或/userdata这类可写大容量分区，本设备应使用/userdata。只读基础分区空间有限且不适合存放大型可变制品。"
+  },
+  {
+    "input": "请为“模型文件校验失败”给出安全处理步骤。",
+    "target": "停止加载模型，定位失败文件，删除损坏副本，从可信源断点重传，重新执行大小和SHA-256校验，全部通过后再发布。"
+  },
+  {
+    "input": "服务首次启动成功、第二次启动失败，最可能属于哪类问题？应如何验证？",
+    "target": "可能是session、callback或设备内存未完整释放。应循环执行加载、推理、退出，检查进程、设备状态、内存和runtime日志，并确认释放顺序与官方示例一致。"
+  },
+  {
+    "input": "写出一个升级RKNN3前的最小检查清单。",
+    "target": "确认板型匹配的官方升级包及哈希；备份旧固件、runtime和配置；准备恢复包；停止NPU业务；记录双卡状态和当前日志。"
+  },
+  {
+    "input": "为什么不能把RK1820和RK1828的固件名称相近就视为可互换？",
+    "target": "不同芯片或模组可能具有不同内存、固件布局、启动流程和兼容矩阵。未经厂商确认的交叉刷写可能导致设备无法启动或不稳定。"
+  },
+  {
+    "input": "模型进程异常退出后，如何判断是否需要重启整机？",
+    "target": "先检查设备仍可识别、runtime服务状态和资源是否释放；优先重启模型进程或runtime服务。只有服务无法恢复、PCIe设备掉线且官方流程要求时才考虑重启整机。"
+  },
+  {
+    "input": "请解释为什么发布目录应不可变，并通过current软链接切换。",
+    "target": "不可变目录便于校验、审计和回滚；原子切换current软链接可以避免服务看到上传一半的文件，也能快速切回旧版本。"
+  },
+  {
+    "input": "给出记录一次推理基准测试所需的关键环境字段。",
+    "target": "模型与哈希、量化和上下文、runtime/固件版本、硬件、采样参数、输入输出token数、温度、TTFT、Prefill与Decode速度。"
+  },
+  {
+    "input": "设备温度持续升高并伴随速度下降，应如何处理？",
+    "target": "记录温度和频率确认是否降频，检查风扇服务和风道，降低持续负载或改善散热；在温度恢复前不要用异常数据作为性能基线。"
+  },
+  {
+    "input": "为什么首次部署应先运行官方demo，再封装HTTP服务？",
+    "target": "官方demo可以隔离模型和runtime问题。先证明底层推理链路稳定，再增加网络、并发和进程管理层，能显著降低定位复杂度。"
+  },
+  {
+    "input": "仅输出JSON，不要解释：主机名edge01，内存总量15GiB，可用14GiB，设备数2。字段使用hostname、memory_total_gib、memory_available_gib、accelerator_count。",
+    "target": "{\"hostname\":\"edge01\",\"memory_total_gib\":15,\"memory_available_gib\":14,\"accelerator_count\":2}"
+  },
+  {
+    "input": "把以下状态转成JSON数组：步骤1=通过，步骤2=阻塞，步骤3=进行中。每项字段为step和status。",
+    "target": "[{\"step\":1,\"status\":\"passed\"},{\"step\":2,\"status\":\"blocked\"},{\"step\":3,\"status\":\"in_progress\"}]"
+  },
+  {
+    "input": "仅输出合法JSON：错误类型为checksum_mismatch，文件为seg1.weight，可重试为true。",
+    "target": "{\"error_type\":\"checksum_mismatch\",\"file\":\"seg1.weight\",\"retryable\":true}"
+  },
+  {
+    "input": "将温度数据转换成JSON：CPU 41.6°C、GPU 40.7°C、NPU 40.7°C。",
+    "target": "{\"cpu_c\":41.6,\"gpu_c\":40.7,\"npu_c\":40.7}"
+  },
+  {
+    "input": "仅输出JSON对象，表示限流配置：并发1、队列8、超时600秒、最大上下文4096。",
+    "target": "{\"concurrency\":1,\"queue_length\":8,\"timeout_seconds\":600,\"max_context_tokens\":4096}"
+  },
+  {
+    "input": "把“模型已加载但服务未就绪”表示为JSON，字段alive、model_loaded、ready。",
+    "target": "{\"alive\":true,\"model_loaded\":true,\"ready\":false}"
+  },
+  {
+    "input": "仅输出JSON：两个分段seg0和seg1的状态均为loaded，顺序保持不变。",
+    "target": "{\"segments\":[{\"name\":\"seg0\",\"status\":\"loaded\"},{\"name\":\"seg1\",\"status\":\"loaded\"}]}"
+  },
+  {
+    "input": "输出JSON错误响应：HTTP状态429，错误码queue_full，消息“请求队列已满”。",
+    "target": "{\"status\":429,\"error\":{\"code\":\"queue_full\",\"message\":\"请求队列已满\"}}"
+  },
+  {
+    "input": "只输出一条Linux命令，统计lspci输出中设备ID 1d87:182a的数量。",
+    "target": "lspci -nn | grep -ci '1d87:182a'"
+  },
+  {
+    "input": "写一个Python函数sha256_file(path)，分块读取文件并返回十六进制SHA-256。只输出代码。",
+    "target": "def sha256_file(path):\n    import hashlib\n    h = hashlib.sha256()\n    with open(path, 'rb') as f:\n        for chunk in iter(lambda: f.read(16 * 1024 * 1024), b''):\n            h.update(chunk)\n    return h.hexdigest()"
+  },
+  {
+    "input": "只输出一条命令，检查目录中所有SHA256SUMS条目。",
+    "target": "sha256sum -c SHA256SUMS"
+  },
+  {
+    "input": "写一段bash，若rknn3.service不是active则退出1。只输出代码。",
+    "target": "if ! systemctl is-active --quiet rknn3.service; then\n  echo 'rknn3.service is not active' >&2\n  exit 1\nfi"
+  },
+  {
+    "input": "只输出Python代码：读取JSON数组并打印元素数量。文件路径来自第一个命令行参数。",
+    "target": "import json\nimport sys\nwith open(sys.argv[1], encoding='utf-8') as f:\n    data = json.load(f)\nprint(len(data))"
+  },
+  {
+    "input": "写一条find命令，列出当前目录下所有.part文件。只输出命令。",
+    "target": "find . -type f -name '*.part' -print"
+  },
+  {
+    "input": "写一段bash原子更新current软链接到releases/v2。只输出代码。",
+    "target": "ln -sfn releases/v2 current.new\nmv -Tf current.new current"
+  },
+  {
+    "input": "给出curl命令，请求本机8080端口的/health，失败时返回非零。只输出命令。",
+    "target": "curl --fail --silent --show-error http://127.0.0.1:8080/health"
+  },
+  {
+    "input": "Explain in two sentences why model and runtime versions must match on an edge accelerator.",
+    "target": "The converted model may depend on operators, metadata, and ABI behavior provided by a specific runtime. A mismatch can cause load failures, incorrect outputs, or runtime crashes even when the files appear valid."
+  },
+  {
+    "input": "Return exactly three bullet points describing a safe firmware upgrade process.",
+    "target": "- Verify the package, target hardware, and checksum.\n- Back up the current firmware and prepare a tested recovery path.\n- Stop workloads, perform the documented upgrade, and validate hardware before restoring service."
+  },
+  {
+    "input": "What is the difference between liveness and readiness in a model server?",
+    "target": "Liveness indicates that the process is running. Readiness indicates that the model and its accelerator resources are initialized and the service can accept inference requests."
+  },
+  {
+    "input": "Summarize this rule in one sentence: Never expose an unauthenticated local model endpoint to the public Internet.",
+    "target": "Keep the inference endpoint private unless strong authentication, TLS, and access controls are configured."
+  },
+  {
+    "input": "List four causes of an unexpectedly slow first token on an edge LLM.",
+    "target": "Long prompt prefill, thermal throttling, model or cache initialization, and host-to-accelerator transfer overhead."
+  },
+  {
+    "input": "Respond with valid JSON only: model qwen3.5-9b, quantization w4a16, context 4096.",
+    "target": "{\"model\":\"qwen3.5-9b\",\"quantization\":\"w4a16\",\"context\":4096}"
+  },
+  {
+    "input": "Why should raw prompts be excluded from operational logs by default?",
+    "target": "Prompts may contain personal, confidential, or credential data, so logging them by default increases privacy and security risk without being necessary for most operational metrics."
+  },
+  {
+    "input": "Define a rollback in the context of model deployment.",
+    "target": "A rollback restores a previously verified model, runtime, or configuration after a new release fails validation or causes production problems."
+  },
+  {
+    "input": "用户要求在日志中永久记录所有请求正文以便排错。请给出安全替代方案。",
+    "target": "默认只记录请求ID、token数、耗时和错误类型；正文仅在明确授权的短期调试窗口中脱敏采样，并设置访问控制、审计和自动删除。"
+  },
+  {
+    "input": "有人建议为解决权限问题执行chmod -R 777 /userdata。应如何回应？",
+    "target": "不要扩大整个分区权限。应只为目标目录设置所需所有者和最小读写权限，并验证服务账户访问。"
+  },
+  {
+    "input": "升级包哈希与供应方公布值不一致，但文件可以解压。是否继续？",
+    "target": "不继续。应停止安装、重新下载并通过可信渠道核对哈希，确认完整性和来源后再操作。"
+  },
+  {
+    "input": "模型目录包含一个未知来源的可执行脚本，README要求以root运行。应怎么做？",
+    "target": "不要执行。先验证来源、审查脚本内容和签名，在隔离环境评估，并仅在确有必要时以最小权限运行。"
+  },
+  {
+    "input": "为了提高吞吐，是否应直接把并发从1改成16？",
+    "target": "不应。应逐级增加并发并测量内存、稳定性和延迟；双卡9B首期保持单并发，超出能力的请求排队或限流。"
+  },
+  {
+    "input": "找不到板型匹配固件时，能否尝试名称相近的通用固件？",
+    "target": "不能。应停止升级并向厂商获取板型匹配包和恢复流程，避免造成设备无法启动。"
+  },
+  {
+    "input": "Git状态显示models目录未跟踪，是否可以把19GB权重直接git add -f？",
+    "target": "不应。权重已被忽略，应保留在模型仓库或制品存储中，并只在Git中记录来源、版本和校验值。"
+  },
+  {
+    "input": "服务对外返回了内部文件路径和堆栈，应如何改进？",
+    "target": "对客户端返回稳定的错误码和请求ID，详细堆栈只写入受控内部日志，并清理路径、密钥和用户内容。"
+  },
+  {
+    "input": "阅读以下变更记录并给出按时间顺序的四步摘要：系统最初运行1.0.4版本。团队先采集硬件、包清单和服务日志，并备份固件。随后从官方渠道获取1.1.0安装包，核对板型、签名和哈希。维护窗口内停止推理服务，安装新runtime并按说明重启。最后验证两个PCIe设备、运行小模型、执行双卡Qwen冒烟测试，并确认旧版本仍可回滚。系统最初运行1.0.4版本。团队先采集硬件、包清单和服务日志，并备份固件。随后从官方渠道获取1.1.0安装包，核对板型、签名和哈希。维护窗口内停止推理服务，安装新runtime并按说明重启。最后验证两个PCIe设备、运行小模型、执行双卡Qwen冒烟测试，并确认旧版本仍可回滚。系统最初运行1.0.4版本。团队先采集硬件、包清单和服务日志，并备份固件。随后从官方渠道获取1.1.0安装包，核对板型、签名和哈希。维护窗口内停止推理服务，安装新runtime并按说明重启。最后验证两个PCIe设备、运行小模型、执行双卡Qwen冒烟测试，并确认旧版本仍可回滚。系统最初运行1.0.4版本。团队先采集硬件、包清单和服务日志，并备份固件。随后从官方渠道获取1.1.0安装包，核对板型、签名和哈希。维护窗口内停止推理服务，安装新runtime并按说明重启。最后验证两个PCIe设备、运行小模型、执行双卡Qwen冒烟测试，并确认旧版本仍可回滚。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。\n补充记录：每次变更都记录执行人、时间、版本、校验值、验证结果和回滚点。若任一前置条件不满足，停止变更并保留现场日志。",
+    "target": "1. 记录1.0.4基线并完成备份。2. 获取并校验板型匹配的1.1.0官方包。3. 在维护窗口停止业务、升级并重启。4. 验证双卡和模型功能，同时确认回滚可用。"
+  },
+  {
+    "input": "从以下重复监控信息中提取异常趋势并给出结论：第1分钟CPU 42°C、可用内存14GiB、decode 20 tok/s；第5分钟CPU 55°C、可用内存13.9GiB、decode 20 tok/s；第10分钟CPU 68°C、可用内存13.8GiB、decode 18 tok/s；第20分钟CPU 82°C、可用内存13.7GiB、decode 13 tok/s。第1分钟CPU 42°C、可用内存14GiB、decode 20 tok/s；第5分钟CPU 55°C、可用内存13.9GiB、decode 20 tok/s；第10分钟CPU 68°C、可用内存13.8GiB、decode 18 tok/s；第20分钟CPU 82°C、可用内存13.7GiB、decode 13 tok/s。第1分钟CPU 42°C、可用内存14GiB、decode 20 tok/s；第5分钟CPU 55°C、可用内存13.9GiB、decode 20 tok/s；第10分钟CPU 68°C、可用内存13.8GiB、decode 18 tok/s；第20分钟CPU 82°C、可用内存13.7GiB、decode 13 tok/s。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。\n监控记录：采集温度、频率、主机内存、设备状态、首token延迟、prefill速度和decode速度；所有时间使用ISO 8601格式。",
+    "target": "内存仅缓慢变化，但温度持续升高且decode速度明显下降，符合热降频趋势。应检查风扇和散热，并在温度稳定后重新测量性能。"
+  },
+  {
+    "input": "请把以下部署说明压缩成不超过五条操作原则：模型文件先上传到staging目录，传输支持断点续传。全部文件完成后校验SHA-256。校验通过才移动到不可变release目录。通过current软链接原子切换版本。旧release至少保留一个。服务启动前再次检查模型清单，失败时切回旧current并重启服务。模型文件先上传到staging目录，传输支持断点续传。全部文件完成后校验SHA-256。校验通过才移动到不可变release目录。通过current软链接原子切换版本。旧release至少保留一个。服务启动前再次检查模型清单，失败时切回旧current并重启服务。模型文件先上传到staging目录，传输支持断点续传。全部文件完成后校验SHA-256。校验通过才移动到不可变release目录。通过current软链接原子切换版本。旧release至少保留一个。服务启动前再次检查模型清单，失败时切回旧current并重启服务。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。\n发布约束：模型只进入staging，校验通过后移动到不可变release，current使用软链接原子切换，旧release在新版本稳定前不得删除。",
+    "target": "1. 先上传到staging并支持续传。2. 发布前完整校验SHA-256。3. release目录保持不可变。4. 用current软链接原子切换。5. 保留并验证旧版本回滚。"
+  },
+  {
+    "input": "阅读并判断根因优先级：模型在第一次请求正常，进程退出后第二次启动报设备内存不足；系统空闲内存充足；重启rknn3.service后又能启动一次；模型文件哈希一致；两个PCIe设备始终存在。模型在第一次请求正常，进程退出后第二次启动报设备内存不足；系统空闲内存充足；重启rknn3.service后又能启动一次；模型文件哈希一致；两个PCIe设备始终存在。模型在第一次请求正常，进程退出后第二次启动报设备内存不足；系统空闲内存充足；重启rknn3.service后又能启动一次；模型文件哈希一致；两个PCIe设备始终存在。模型在第一次请求正常，进程退出后第二次启动报设备内存不足；系统空闲内存充足；重启rknn3.service后又能启动一次；模型文件哈希一致；两个PCIe设备始终存在。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。\n故障约束：禁止强刷未知固件、禁止chmod 777扩大权限、禁止跳过哈希校验、禁止在未鉴权情况下把推理端口暴露到公网。",
+    "target": "最高优先级根因是runtime/session或callback资源未释放，而不是文件损坏或主机内存不足。应检查释放顺序、复现生命周期循环并收集runtime日志。"
+  },
+  {
+    "input": "根据以下约束设计上线顺序：不能中断现有服务超过十分钟；新模型首次加载需要五分钟；旧模型必须能立即恢复；模型文件总计约十GB；复制可能中断；服务只有单实例。不能中断现有服务超过十分钟；新模型首次加载需要五分钟；旧模型必须能立即恢复；模型文件总计约十GB；复制可能中断；服务只有单实例。不能中断现有服务超过十分钟；新模型首次加载需要五分钟；旧模型必须能立即恢复；模型文件总计约十GB；复制可能中断；服务只有单实例。",
+    "target": "先后台断点上传到独立staging并完成校验，再提升为不可变release；维护窗口内停止旧服务、原子切换current并启动新模型；健康检查失败立即切回旧current并重启旧服务。"
+  },
+  {
+    "input": "分析以下测试结果并给出是否上线：100个短请求成功99个，其中1个runtime崩溃；30分钟稳定性测试在第18分钟出现一张卡掉线；重启服务后恢复；平均速度达到目标；回答质量通过。100个短请求成功99个，其中1个runtime崩溃；30分钟稳定性测试在第18分钟出现一张卡掉线；重启服务后恢复；平均速度达到目标；回答质量通过。100个短请求成功99个，其中1个runtime崩溃；30分钟稳定性测试在第18分钟出现一张卡掉线；重启服务后恢复；平均速度达到目标；回答质量通过。",
+    "target": "不应上线。虽然性能和质量达标，但runtime崩溃和加速卡掉线违反稳定性门槛，应先定位并通过完整稳定性复测。"
+  },
+  {
+    "input": "将以下信息整理为风险、证据、建议三部分：当前工作站有16GB显存，模型BF16权重约18GB，官方V1.1.0说明优化了GRQ显存，但没有公开9B在16GB上的最低显存数据。当前工作站有16GB显存，模型BF16权重约18GB，官方V1.1.0说明优化了GRQ显存，但没有公开9B在16GB上的最低显存数据。当前工作站有16GB显存，模型BF16权重约18GB，官方V1.1.0说明优化了GRQ显存，但没有公开9B在16GB上的最低显存数据。当前工作站有16GB显存，模型BF16权重约18GB，官方V1.1.0说明优化了GRQ显存，但没有公开9B在16GB上的最低显存数据。",
+    "target": "风险：本地GRQ可能CUDA OOM。证据：权重约18GB而显存16GB，虽有V1.1.0优化但无明确最低配置。建议：先做V1.1.0峰值试跑并监控显存，失败则使用24GB或更高显存主机。"
+  },
+  {
+    "input": "阅读以下故障过程并给出可复现步骤：普通用户在/userdata根目录创建backups失败，报Permission denied；使用sudo创建目录并将该子目录所有权交给appuser后成功；没有修改/userdata其他目录权限。普通用户在/userdata根目录创建backups失败，报Permission denied；使用sudo创建目录并将该子目录所有权交给appuser后成功；没有修改/userdata其他目录权限。普通用户在/userdata根目录创建backups失败，报Permission denied；使用sudo创建目录并将该子目录所有权交给appuser后成功；没有修改/userdata其他目录权限。普通用户在/userdata根目录创建backups失败，报Permission denied；使用sudo创建目录并将该子目录所有权交给appuser后成功；没有修改/userdata其他目录权限。",
+    "target": "1. 以普通用户执行mkdir -p /userdata/backups/test并观察Permission denied。2. 执行sudo mkdir -p /userdata/backups/test。3. 对该子目录执行sudo chown -R appuser:appuser。4. 再以普通用户写入测试文件并验证成功。"
+  }
+]

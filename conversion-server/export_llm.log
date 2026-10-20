@@ -1,0 +1,227 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+FlashAttention2 is unavailable (No module named 'flash_attn'), falling back to standard attention.
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights: 100%|██████████| 427/427 [00:00<00:00, 11291.72it/s]
+Building model:   0%|          | 0/535 [00:00<?, ?it/s]Building model:   2%|▏         | 11/535 [00:00<00:09, 52.44it/s]Building model:   3%|▎         | 17/535 [00:00<00:23, 21.59it/s]Building model:   4%|▎         | 20/535 [00:00<00:26, 19.30it/s]Building model:   5%|▌         | 28/535 [00:01<00:20, 25.30it/s]Building model:   6%|▌         | 33/535 [00:01<00:22, 22.48it/s]Building model:   7%|▋         | 36/535 [00:01<00:31, 15.73it/s]Building model:   8%|▊         | 45/535 [00:02<00:21, 22.35it/s]Building model:   9%|▉         | 50/535 [00:02<00:23, 20.91it/s]Building model:  10%|▉         | 53/535 [00:02<00:31, 15.43it/s]Building model:  11%|█         | 58/535 [00:02<00:25, 18.74it/s]Building model:  12%|█▏        | 65/535 [00:03<00:23, 20.14it/s]Building model:  13%|█▎        | 68/535 [00:03<00:31, 15.05it/s]Building model:  14%|█▍        | 77/535 [00:03<00:21, 21.26it/s]Building model:  15%|█▌        | 82/535 [00:04<00:22, 20.28it/s]Building model:  16%|█▌        | 85/535 [00:04<00:29, 15.23it/s]Building model:  18%|█▊        | 94/535 [00:04<00:20, 21.30it/s]Building model:  19%|█▊        | 99/535 [00:04<00:21, 20.30it/s]Building model:  19%|█▉        | 102/535 [00:05<00:28, 15.29it/s]Building model:  21%|██        | 111/535 [00:05<00:19, 21.31it/s]Building model:  22%|██▏       | 116/535 [00:05<00:20, 20.32it/s]Building model:  22%|██▏       | 119/535 [00:06<00:27, 15.24it/s]Building model:  23%|██▎       | 124/535 [00:06<00:22, 18.45it/s]Building model:  24%|██▎       | 127/535 [00:06<00:20, 19.99it/s]Building model:  24%|██▍       | 131/535 [00:06<00:20, 19.55it/s]Building model:  25%|██▌       | 134/535 [00:07<00:28, 13.96it/s]Building model:  27%|██▋       | 143/535 [00:07<00:18, 21.07it/s]Building model:  28%|██▊       | 148/535 [00:07<00:19, 20.08it/s]Building model:  28%|██▊       | 151/535 [00:08<00:25, 14.91it/s]Building model:  30%|██▉       | 160/535 [00:08<00:17, 21.24it/s]Building model:  31%|███       | 165/535 [00:08<00:18, 20.24it/s]Building model:  31%|███▏      | 168/535 [00:08<00:24, 15.16it/s]Building model:  33%|███▎      | 177/535 [00:09<00:16, 21.26it/s]Building model:  34%|███▍      | 182/535 [00:09<00:17, 20.29it/s]Building model:  35%|███▍      | 185/535 [00:09<00:22, 15.25it/s]Building model:  36%|███▌      | 190/535 [00:10<00:18, 18.48it/s]Building model:  36%|███▌      | 193/535 [00:10<00:17, 19.87it/s]Building model:  37%|███▋      | 197/535 [00:10<00:17, 19.64it/s]Building model:  37%|███▋      | 200/535 [00:10<00:23, 14.05it/s]Building model:  39%|███▉      | 209/535 [00:10<00:15, 21.17it/s]Building model:  40%|████      | 214/535 [00:11<00:15, 20.12it/s]Building model:  41%|████      | 217/535 [00:11<00:21, 14.92it/s]Building model:  42%|████▏     | 226/535 [00:11<00:14, 21.24it/s]Building model:  43%|████▎     | 231/535 [00:12<00:15, 20.21it/s]Building model:  44%|████▎     | 234/535 [00:12<00:19, 15.16it/s]Building model:  45%|████▌     | 243/535 [00:12<00:13, 21.26it/s]Building model:  46%|████▋     | 248/535 [00:13<00:14, 20.26it/s]Building model:  47%|████▋     | 251/535 [00:13<00:18, 15.26it/s]Building model:  48%|████▊     | 256/535 [00:13<00:15, 18.46it/s]Building model:  48%|████▊     | 259/535 [00:13<00:13, 19.86it/s]Building model:  49%|████▉     | 263/535 [00:13<00:13, 19.68it/s]Building model:  50%|████▉     | 266/535 [00:14<00:19, 14.04it/s]Building model:  51%|█████▏    | 275/535 [00:14<00:12, 21.14it/s]Building model:  52%|█████▏    | 280/535 [00:14<00:12, 20.10it/s]Building model:  53%|█████▎    | 283/535 [00:15<00:16, 14.91it/s]Building model:  55%|█████▍    | 292/535 [00:15<00:11, 21.26it/s]Building model:  56%|█████▌    | 297/535 [00:15<00:11, 20.25it/s]Building model:  56%|█████▌    | 300/535 [00:16<00:15, 15.18it/s]Building model:  58%|█████▊    | 309/535 [00:16<00:10, 21.30it/s]Building model:  59%|█████▊    | 314/535 [00:16<00:10, 20.29it/s]Building model:  59%|█████▉    | 317/535 [00:17<00:14, 15.26it/s]Building model:  60%|██████    | 322/535 [00:17<00:11, 18.47it/s]Building model:  61%|██████    | 325/535 [00:17<00:10, 19.87it/s]Building model:  61%|██████▏   | 329/535 [00:17<00:10, 19.69it/s]Building model:  62%|██████▏   | 332/535 [00:17<00:14, 14.08it/s]Building model:  64%|██████▎   | 341/535 [00:18<00:09, 21.21it/s]Building model:  65%|██████▍   | 346/535 [00:18<00:09, 20.12it/s]Building model:  65%|██████▌   | 349/535 [00:18<00:12, 14.92it/s]Building model:  67%|██████▋   | 358/535 [00:19<00:08, 21.26it/s]Building model:  68%|██████▊   | 363/535 [00:19<00:08, 20.27it/s]Building model:  68%|██████▊   | 366/535 [00:19<00:11, 15.19it/s]Building model:  70%|███████   | 375/535 [00:19<00:07, 21.29it/s]Building model:  71%|███████   | 380/535 [00:20<00:07, 20.30it/s]Building model:  72%|███████▏  | 383/535 [00:20<00:09, 15.27it/s]Building model:  73%|███████▎  | 388/535 [00:20<00:07, 18.49it/s]Building model:  73%|███████▎  | 391/535 [00:20<00:07, 19.93it/s]Building model:  74%|███████▍  | 395/535 [00:21<00:07, 19.73it/s]Building model:  74%|███████▍  | 398/535 [00:21<00:09, 14.08it/s]Building model:  76%|███████▌  | 407/535 [00:21<00:06, 21.23it/s]Building model:  77%|███████▋  | 412/535 [00:21<00:06, 20.17it/s]Building model:  78%|███████▊  | 415/535 [00:22<00:08, 14.91it/s]Building model:  79%|███████▉  | 424/535 [00:22<00:05, 21.26it/s]Building model:  80%|████████  | 429/535 [00:22<00:05, 20.22it/s]Building model:  81%|████████  | 432/535 [00:23<00:06, 15.16it/s]Building model:  82%|████████▏ | 441/535 [00:23<00:04, 21.26it/s]Building model:  83%|████████▎ | 446/535 [00:23<00:04, 20.26it/s]Building model:  84%|████████▍ | 449/535 [00:24<00:05, 15.25it/s]Building model:  85%|████████▍ | 454/535 [00:24<00:04, 18.46it/s]Building model:  85%|████████▌ | 457/535 [00:24<00:03, 19.87it/s]Building model:  86%|████████▌ | 461/535 [00:24<00:03, 19.69it/s]Building model:  87%|████████▋ | 464/535 [00:25<00:05, 14.07it/s]Building model:  88%|████████▊ | 473/535 [00:25<00:02, 21.16it/s]Building model:  89%|████████▉ | 478/535 [00:25<00:02, 20.13it/s]Building model:  90%|████████▉ | 481/535 [00:25<00:03, 14.92it/s]Building model:  92%|█████████▏| 490/535 [00:26<00:02, 21.21it/s]Building model:  93%|█████████▎| 495/535 [00:26<00:01, 20.21it/s]Building model:  93%|█████████▎| 498/535 [00:26<00:02, 15.16it/s]Building model:  95%|█████████▍| 507/535 [00:27<00:01, 21.27it/s]Building model:  96%|█████████▌| 512/535 [00:27<00:01, 20.28it/s]Building model:  96%|█████████▋| 515/535 [00:27<00:01, 15.26it/s]Building model:  97%|█████████▋| 520/535 [00:27<00:00, 17.24it/s]Building model:  98%|█████████▊| 523/535 [00:28<00:00, 18.75it/s]Building model:  99%|█████████▊| 527/535 [00:28<00:00, 18.88it/s]Building model:  99%|█████████▉| 530/535 [00:28<00:00, 12.89it/s]D lm_head hybrid => [w_bit: 16 a_bit: 16 w_asym: True a_asym: False]
+Building model: 100%|██████████| 535/535 [00:28<00:00, 18.60it/s]
+I 0 parameters have been set to `int8`.
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 64 examples [00:00, 13198.07 examples/s]
+Found layer_types at: layer_types
+Processing dataset:   0%|          | 0/4 [00:00<?, ?it/s]Processing dataset:  25%|██▌       | 1/4 [00:00<00:00,  4.17it/s]Processing dataset: 100%|██████████| 4/4 [00:00<00:00, 16.49it/s]
+Processing dataset:   0%|          | 0/4 [00:00<?, ?it/s]Processing dataset:  25%|██▌       | 1/4 [00:00<00:00,  3.60it/s]Processing dataset: 100%|██████████| 4/4 [00:00<00:00, 12.12it/s]Processing dataset: 100%|██████████| 4/4 [00:00<00:00, 10.29it/s]
+Optimizing model:   0%|          | 0/32 [00:00<?, ?it/s]Optimizing model:   3%|▎         | 1/32 [00:21<11:04, 21.43s/it]Optimizing model:   6%|▋         | 2/32 [00:42<10:29, 20.98s/it]Optimizing model:   9%|▉         | 3/32 [01:00<09:34, 19.83s/it]Optimizing model:  12%|█▎        | 4/32 [01:15<08:17, 17.77s/it]Optimizing model:  16%|█▌        | 5/32 [01:37<08:42, 19.37s/it]Optimizing model:  19%|█▉        | 6/32 [01:59<08:47, 20.30s/it]Optimizing model:  22%|██▏       | 7/32 [02:21<08:44, 20.97s/it]Optimizing model:  25%|██▌       | 8/32 [02:38<07:46, 19.45s/it]Optimizing model:  28%|██▊       | 9/32 [02:58<07:36, 19.84s/it]Optimizing model:  31%|███▏      | 10/32 [03:19<07:20, 20.03s/it]Optimizing model:  34%|███▍      | 11/32 [03:39<07:00, 20.02s/it]Optimizing model:  38%|███▊      | 12/32 [03:55<06:14, 18.74s/it]Optimizing model:  41%|████      | 13/32 [04:17<06:16, 19.81s/it]Optimizing model:  44%|████▍     | 14/32 [04:39<06:10, 20.58s/it]Optimizing model:  47%|████▋     | 15/32 [05:02<06:00, 21.21s/it]Optimizing model:  50%|█████     | 16/32 [05:18<05:14, 19.64s/it]Optimizing model:  53%|█████▎    | 17/32 [05:39<05:02, 20.18s/it]Optimizing model:  56%|█████▋    | 18/32 [06:02<04:54, 21.04s/it]Optimizing model:  59%|█████▉    | 19/32 [06:24<04:37, 21.37s/it]Optimizing model:  62%|██████▎   | 20/32 [06:43<04:04, 20.40s/it]Optimizing model:  66%|██████▌   | 21/32 [07:05<03:52, 21.16s/it]Optimizing model:  69%|██████▉   | 22/32 [07:29<03:37, 21.74s/it]Optimizing model:  72%|███████▏  | 23/32 [07:51<03:18, 22.05s/it]Optimizing model:  75%|███████▌  | 24/32 [08:08<02:42, 20.29s/it]Optimizing model:  78%|███████▊  | 25/32 [08:32<02:30, 21.50s/it]Optimizing model:  81%|████████▏ | 26/32 [08:56<02:14, 22.38s/it]Optimizing model:  84%|████████▍ | 27/32 [09:17<01:49, 21.84s/it]Optimizing model:  88%|████████▊ | 28/32 [09:34<01:21, 20.46s/it]Optimizing model:  91%|█████████ | 29/32 [09:57<01:03, 21.31s/it]Optimizing model:  94%|█████████▍| 30/32 [10:19<00:42, 21.26s/it]Optimizing model:  97%|█████████▋| 31/32 [10:39<00:20, 20.89s/it]Optimizing model: 100%|██████████| 32/32 [10:52<00:00, 18.79s/it]Optimizing model: 100%|██████████| 32/32 [10:52<00:00, 20.41s/it]
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights:   0%|          | 1/427 [00:00<00:43,  9.69it/s]Loading weights:  22%|██▏       | 94/427 [00:00<00:00, 519.45it/s]Loading weights:  35%|███▍      | 148/427 [00:00<00:00, 526.64it/s]Loading weights:  48%|████▊     | 205/427 [00:00<00:00, 534.96it/s]Loading weights:  61%|██████    | 259/427 [00:00<00:00, 533.56it/s]Loading weights:  75%|███████▍  | 319/427 [00:00<00:00, 551.78it/s]Loading weights:  89%|████████▉ | 380/427 [00:00<00:00, 568.12it/s]Loading weights: 100%|██████████| 427/427 [00:00<00:00, 528.97it/s]
+/home/hyl/qwen3.5-9b/venv/lib/python3.10/site-packages/transformers/masking_utils.py:192: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if (padding_length := kv_length + kv_offset - attention_mask.shape[-1]) > 0:
+/home/hyl/qwen3.5-9b/venv/lib/python3.10/site-packages/transformers/masking_utils.py:248: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if padding_mask is not None and padding_mask.shape[-1] > kv_length:
+/home/hyl/qwen3.5-9b/py_utils/export_llm_helper.py:342: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if cache_position[0] > 0 or (attention_mask is not None and torch.all(attention_mask == 1)):
+/home/hyl/qwen3.5-9b/venv/lib/python3.10/site-packages/torch/onnx/symbolic_opset9.py:5350: UserWarning: Exporting aten::index operator of advanced indexing in opset 19 is achieved by combination of multiple ONNX operators, including Reshape, Transpose, Concat, and Gather. If indices include negative values, the exported graph will produce incorrect results.
+  warnings.warn(
+/home/hyl/qwen3.5-9b/venv/lib/python3.10/site-packages/torch/onnx/_internal/jit_utils.py:309: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_node_shape_type_inference(node, params_dict, opset_version)
+[W1012 11:44:03.141053451 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.153291219 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.165205404 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.195870442 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.227748458 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.239348901 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.269917261 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.282245279 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.293783833 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.323601656 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.335171504 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.346681050 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.376574890 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.388135967 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:03.400163246 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+/home/hyl/qwen3.5-9b/venv/lib/python3.10/site-packages/torch/onnx/utils.py:691: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+/home/hyl/qwen3.5-9b/venv/lib/python3.10/site-packages/torch/onnx/utils.py:1161: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+[W1012 11:44:55.190127514 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:55.201979828 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:55.213556056 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:55.243145507 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:55.254564453 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:55.266059119 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:55.296099561 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:55.307549040 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[W1012 11:44:55.318980509 shape_type_inference.cpp:1995] Warning: The shape inference of rknn::exLinearAttention type is missing, so it may result in wrong shape inference for the exported graph. Please consider adding it in symbolic function. (function UpdateReliable)
+[1;33mW[0m [1;33m<module>: Mixed-precision quantization is not enabled; exporting op types is not required.[0m
+Total layers: 32, Segments: 2
+Layer distribution: [19, 13]
+Theoretical quantized weight distribution (MiB, INT4 blocks / INT6 lm_head): [2330.1, 2406.51]
+Last segment fixed norm + INT6 lm_head weight (MiB): 818.45
+Layer types: ['linear_attention', 'linear_attention', 'linear_attention', 'full_attention', 'linear_attention', 'linear_attention', 'linear_attention', 'full_attention', 'linear_attention', 'linear_attention', 'linear_attention', 'full_attention', 'linear_attention', 'linear_attention', 'linear_attention', 'full_attention', 'linear_attention', 'linear_attention', 'linear_attention', 'full_attention', 'linear_attention', 'linear_attention', 'linear_attention', 'full_attention', 'linear_attention', 'linear_attention', 'linear_attention', 'full_attention', 'linear_attention', 'linear_attention', 'linear_attention', 'full_attention']
+Exporting segment 0: layers 0-18 (19 layers), linear_attn=15 -> /home/hyl/qwen3.5-9b/work/seg0/Qwen3.5-9B-llm_seg0.onnx
+  Segment 0 exported to /home/hyl/qwen3.5-9b/work/seg0/Qwen3.5-9B-llm_seg0.onnx
+Exporting segment 1: layers 19-31 (13 layers), linear_attn=9 + norm + lm_head -> /home/hyl/qwen3.5-9b/work/seg1/Qwen3.5-9B-llm_seg1.onnx
+  Segment 1 exported to /home/hyl/qwen3.5-9b/work/seg1/Qwen3.5-9B-llm_seg1.onnx
+All 2 segments exported successfully.
+{%- set image_count = namespace(value=0) %}
+{%- set video_count = namespace(value=0) %}
+{%- macro render_content(content, do_vision_count, is_system_content=false) %}
+    {%- if content is string %}
+        {{- content }}
+    {%- elif content is iterable and content is not mapping %}
+        {%- for item in content %}
+            {%- if 'image' in item or 'image_url' in item or item.type == 'image' %}
+                {%- if is_system_content %}
+                    {{- raise_exception('System message cannot contain images.') }}
+                {%- endif %}
+                {%- if do_vision_count %}
+                    {%- set image_count.value = image_count.value + 1 %}
+                {%- endif %}
+                {%- if add_vision_id %}
+                    {{- 'Picture ' ~ image_count.value ~ ': ' }}
+                {%- endif %}
+                {{- '<|vision_start|><|image_pad|><|vision_end|>' }}
+            {%- elif 'video' in item or item.type == 'video' %}
+                {%- if is_system_content %}
+                    {{- raise_exception('System message cannot contain videos.') }}
+                {%- endif %}
+                {%- if do_vision_count %}
+                    {%- set video_count.value = video_count.value + 1 %}
+                {%- endif %}
+                {%- if add_vision_id %}
+                    {{- 'Video ' ~ video_count.value ~ ': ' }}
+                {%- endif %}
+                {{- '<|vision_start|><|video_pad|><|vision_end|>' }}
+            {%- elif 'text' in item %}
+                {{- item.text }}
+            {%- else %}
+                {{- raise_exception('Unexpected item type in content.') }}
+            {%- endif %}
+        {%- endfor %}
+    {%- elif content is none or content is undefined %}
+        {{- '' }}
+    {%- else %}
+        {{- raise_exception('Unexpected content type.') }}
+    {%- endif %}
+{%- endmacro %}
+{%- if not messages %}
+    {{- raise_exception('No messages provided.') }}
+{%- endif %}
+{%- if tools and tools is iterable and tools is not mapping %}
+    {{- '<|im_start|>system\n' }}
+    {{- "# Tools\n\nYou have access to the following functions:\n\n<tools>" }}
+    {%- for tool in tools %}
+        {{- "\n" }}
+        {{- tool | tojson }}
+    {%- endfor %}
+    {{- "\n</tools>" }}
+    {{- '\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>' }}
+    {%- if messages[0].role == 'system' %}
+        {%- set content = render_content(messages[0].content, false, true)|trim %}
+        {%- if content %}
+            {{- '\n\n' + content }}
+        {%- endif %}
+    {%- endif %}
+    {{- '<|im_end|>\n' }}
+{%- else %}
+    {%- if messages[0].role == 'system' %}
+        {%- set content = render_content(messages[0].content, false, true)|trim %}
+        {{- '<|im_start|>system\n' + content + '<|im_end|>\n' }}
+    {%- endif %}
+{%- endif %}
+{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}
+{%- for message in messages[::-1] %}
+    {%- set index = (messages|length - 1) - loop.index0 %}
+    {%- if ns.multi_step_tool and message.role == "user" %}
+        {%- set content = render_content(message.content, false)|trim %}
+        {%- if not(content.startswith('<tool_response>') and content.endswith('</tool_response>')) %}
+            {%- set ns.multi_step_tool = false %}
+            {%- set ns.last_query_index = index %}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if ns.multi_step_tool %}
+    {{- raise_exception('No user query found in messages.') }}
+{%- endif %}
+{%- for message in messages %}
+    {%- set content = render_content(message.content, true)|trim %}
+    {%- if message.role == "system" %}
+        {%- if not loop.first %}
+            {{- raise_exception('System message must be at the beginning.') }}
+        {%- endif %}
+    {%- elif message.role == "user" %}
+        {{- '<|im_start|>' + message.role + '\n' + content + '<|im_end|>' + '\n' }}
+    {%- elif message.role == "assistant" %}
+        {%- set reasoning_content = '' %}
+        {%- if message.reasoning_content is string %}
+            {%- set reasoning_content = message.reasoning_content %}
+        {%- else %}
+            {%- if '</think>' in content %}
+                {%- set reasoning_content = content.split('</think>')[0].rstrip('\n').split('<think>')[-1].lstrip('\n') %}
+                {%- set content = content.split('</think>')[-1].lstrip('\n') %}
+            {%- endif %}
+        {%- endif %}
+        {%- set reasoning_content = reasoning_content|trim %}
+        {%- if loop.index0 > ns.last_query_index %}
+            {{- '<|im_start|>' + message.role + '\n<think>\n' + reasoning_content + '\n</think>\n\n' + content }}
+        {%- else %}
+            {{- '<|im_start|>' + message.role + '\n' + content }}
+        {%- endif %}
+        {%- if message.tool_calls and message.tool_calls is iterable and message.tool_calls is not mapping %}
+            {%- for tool_call in message.tool_calls %}
+                {%- if tool_call.function is defined %}
+                    {%- set tool_call = tool_call.function %}
+                {%- endif %}
+                {%- if loop.first %}
+                    {%- if content|trim %}
+                        {{- '\n\n<tool_call>\n<function=' + tool_call.name + '>\n' }}
+                    {%- else %}
+                        {{- '<tool_call>\n<function=' + tool_call.name + '>\n' }}
+                    {%- endif %}
+                {%- else %}
+                    {{- '\n<tool_call>\n<function=' + tool_call.name + '>\n' }}
+                {%- endif %}
+                {%- if tool_call.arguments is defined %}
+                    {%- for args_name, args_value in tool_call.arguments|items %}
+                        {{- '<parameter=' + args_name + '>\n' }}
+                        {%- set args_value = args_value | tojson | safe if args_value is mapping or (args_value is sequence and args_value is not string) else args_value | string %}
+                        {{- args_value }}
+                        {{- '\n</parameter>\n' }}
+                    {%- endfor %}
+                {%- endif %}
+                {{- '</function>\n</tool_call>' }}
+            {%- endfor %}
+        {%- endif %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if loop.previtem and loop.previtem.role != "tool" %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- content }}
+        {{- '\n</tool_response>' }}
+        {%- if not loop.last and loop.nextitem.role != "tool" %}
+            {{- '<|im_end|>\n' }}
+        {%- elif loop.last %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- else %}
+        {{- raise_exception('Unexpected message role.') }}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+    {%- if enable_thinking is defined and enable_thinking is false %}
+        {{- '<think>\n\n</think>\n\n' }}
+    {%- else %}
+        {{- '<think>\n' }}
+    {%- endif %}
+{%- endif %}
+system_prompt:
+ <|im_start|>system\nYou are a helpful assistant.<|im_end|>\n
+prompt_prefix:
+ <|im_start|>user\n
+prompt_postfix:
+ <|im_end|>\n<|im_start|>assistant\n
+Model configuration exported to /home/hyl/qwen3.5-9b/work/Qwen3.5-9B-llm.config.pkl
+python3: can't open file '/home/hyl/qwen3.5-9b/py_utils/../tokenizer/thirdparty/llama_vocab/convert_hf_to_gguf.py': [Errno 2] No such file or directory
+
+Tokenizer exported failed.
+Embedding weight exported to /home/hyl/qwen3.5-9b/work/Qwen3.5-9B-llm.embed.bin
