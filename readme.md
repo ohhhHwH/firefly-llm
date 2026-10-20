@@ -11,7 +11,7 @@ Qwen3.5-9B（多模态，image-text-to-text）在 Firefly AIBOX-PRO 双 RK182X �
 |---|---|
 | `main` | 项目说明 + 完整部署文档 `doc/`（本分支为导航入口） |
 | `deploy-rk3588` | RK3588 开发板部署代码：`work/`（常驻对话服务 `chat_server.py`、`--chat` 改动源码 `multicard_main.cc`、启停/测试脚本） |
-| `conversion-5090` | 5090 服务器模型转换代码：`conversion/`（Qwen3.5 文本 / Qwen3.5-VL 的 RKNN 导出脚本，源自 rknn3-model-zoo） |
+| `conversion-5090` | 5090 服务器模型转换代码：`conversion/`（上游 rknn3-model-zoo 参考示例）+ `conversion-server/`（实际跑通版本，含 140K 上下文定制、量化校准集与日志） |
 
 ## 安全说明
 
