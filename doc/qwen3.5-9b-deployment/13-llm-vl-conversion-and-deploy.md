@@ -50,9 +50,14 @@ python /home/hyl/qwen3.5-9b/examples/multicard/python/qwen3_5/export_rknn_segmen
 | # | 问题 | 现象 | 解决 |
 |---|---|---|---|
 | 5 | `position_embeddings_host_storage` 与 MRoPE 冲突 | `rknn.config()` 报 `ValueError: 'position_embeddings_host_storage' cannot be used together with 'mrope_type, mrope_section, mrope_new_id_name' in attention_config` | 纯文本版为了 140K 上下文把 RoPE 缓存放到 host（`position_embeddings_host_storage=True`）；VL/MRoPE 不支持该模式，**删掉这行**，RoPE 回到片上 |
+| 6 | 服务器磁盘满 | seg1 导出时报 `OSError: Not enough free space to write 25165824 bytes`（`df` 显示 `/` 已 100%） | 清理构建缓存腾空间：删 `work-vl/llm/tmp_seg0`、`work-vl/llm/tmp`、`work-vl/vision/*.onnx`（中间产物）及服务器根目录文本转换旧缓存 `tmp_seg0/tmp_seg1`，释放约 71GB 后重跑 seg1 |
 
-> 说明：删除 `position_embeddings_host_storage` 后 RoPE 缓存改为片上，理论上会多占一点片上内存；
-> 对 VL 是否还能保持 140K 上下文需板端实测确认（见第 5 节）。
+> 说明 1：删除 `position_embeddings_host_storage` 后 RoPE 缓存改为片上，LLM 的 `.rknn` 从文本版的
+> 23.9MB 增到 **60.5MB**（MRoPE + 片上 RoPE 计算图变大），且**不再产出 `.safetensors`**（RoPE 不再外置）。
+> 部署 demo 时需据此判断是否还要加载 RoPE 缓存（`rope_cache_host_storage=false` 时不需要）。
+>
+> 说明 2：删除的 `tmp_seg0/tmp_seg1` 是服务器上文本转换的 build 缓存，仅用于 `--rebuild`；
+> 文本 `.rknn/.weight` 都在 `work/` 内，**板端已部署的文本模型不受影响**。
 
 ## 4. 下载到板端（独立目录，不覆盖文本权重）
 
@@ -75,10 +80,22 @@ python /home/hyl/qwen3.5-9b/examples/multicard/python/qwen3_5/export_rknn_segmen
   - 单卡 VL：`RKNN3_LLM_INPUT_MULTIMODAL` + `rknn3_llm_multimodal_tensor`（运行时负责 image embedding 拼接 + MRoPE 位置）。
   - 双卡文本：`RKNN3_LLM_INPUT_EMBED/TOKEN`（CPU 侧 embed.bin 算 embedding，流水线跨 2 卡）。
 - 9B 权重约 6.6GB，单卡（5120MiB）放不下，**必须双卡**；要把 VL 的视觉塔（300MB，可与 seg0 同卡）+ 多模态输入机制合进双卡流水线，是数百行 C++ 的量级，需在板端用 RKNN SDK 编译 + 反复调试。
-- 状态：**视觉塔 + LLM VL 权重转换/量化已完成（本文）；双卡 VL demo 待实现**。
+- 状态：**视觉塔 + LLM VL 权重转换/量化已完成**（`work-vl/vision/` + `work-vl/llm/`）；双卡 VL demo 待实现。
+
+LLM VL 产物（`work-vl/llm/`，均含 MRoPE、片上 RoPE）：
+
+| 文件 | 大小 | 说明 |
+|---|---|---|
+| `Qwen3.5-9B-llm_seg0.rknn` | 60.5 MB | 段 0 计算图（MRoPE，比文本版 23.9MB 大） |
+| `Qwen3.5-9B-llm_seg0.weight` | 2.42 GB | 段 0 w4a16 权重 |
+| `Qwen3.5-9B-llm_seg1.rknn` | 54.0 MB | 段 1 计算图（含 lm_head） |
+| `Qwen3.5-9B-llm_seg1.weight` | 2.51 GB | 段 1 w4a16 权重 |
+
+> 无 `.safetensors`（RoPE 已在片上，见问题 5 说明）。视觉塔产物见
+> [12-vision-tower-conversion.md](./12-vision-tower-conversion.md)。
 
 ## 6. 下一步
 
-1. 等 LLM VL rknn 转换完成，核对产物大小、段内权重分布。
+1. ~~等 LLM VL rknn 转换完成，核对产物大小、段内权重分布~~ ✅ 已完成（见第 5 节产物表）。
 2. 下载到板端 `/userdata/models/qwen3.5-9b-vl/`。
 3. 评估/实现双卡 VL demo（把 `Qwen3_5_VL` 的 vision+multimodal 输入合入 `multicard` 流水线）。
